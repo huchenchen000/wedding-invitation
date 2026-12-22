@@ -302,33 +302,4 @@ button{font:inherit}
   }
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
-<script>
-(function(){
-  try{
-    var KEY='wb_visitor_key',k;
-    try{k=localStorage.getItem(KEY);}catch(e){}
-    if(!k){
-      k=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('v'+Date.now()+'_'+Math.random().toString(36).slice(2,10));
-      try{localStorage.setItem(KEY,k);}catch(e){}
-    }
-    var last=0,now=Date.now();
-    try{last=parseInt(sessionStorage.getItem('wb_visit_ts')||'0',10);}catch(e){}
-    if(now-last<60000)return;
-    try{sessionStorage.setItem('wb_visit_ts',String(now));}catch(e){}
-    var cloud=WorkBuddyCloud.createWorkBuddyCloud({
-      endpoint:'https://wedding-invitation-01006.app.workbuddy.host',
-      oauthRelayBaseUrl:'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
-      publishableKey:'wbpk_IFXR4pO79WPCvYZXB5PT9k_eJO8Zz5AbX3E5kGpCfHxEQYJgj9GJFJz'
-    });
-    cloud.database.from('wedding_visits').insert({
-      visitor_key:k,
-      referrer:(document.referrer||'').slice(0,300),
-      user_agent:(navigator.userAgent||'').slice(0,400),
-      screen_width:window.innerWidth||0,
-      language:navigator.language||''
-    });
-  }catch(e){}
-})();
-</script>
 </body></html>
